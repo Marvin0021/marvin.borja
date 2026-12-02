@@ -1,1 +1,768 @@
-ls
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Pesa menos un lápiz que una pala? — Marvin Borja</title>
+
+  <!-- Google Fonts: Playfair Display (Serif editorial) e Inter (Sans-serif limpia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- PDF.js desde CDN confiable para renderizar el PDF con estética editorial -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <!-- Configuración personalizada de Tailwind para mantener la paleta editorial exacta -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0F223A',
+              light: '#183458',
+              dark: '#081424',
+            },
+            cream: {
+              top: '#F6EFE4',
+              bottom: '#FAF6F0',
+              card: '#EFE7DC',
+            },
+            accent: {
+              red: '#8B1E1E',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-cream-bottom text-navy font-sans antialiased overflow-x-hidden selection:bg-navy selection:text-cream-top">
+
+  <!-- =====================================================================
+       CONTENEDOR PRINCIPAL DE LA LANDING PAGE EDITORIAL
+       ===================================================================== -->
+  <main class="relative min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- ===================================================================
+         SECCIÓN HERO SUPERIOR (#F5EFE6 con curvas orgánicas azul marino)
+         =================================================================== -->
+    <section class="relative bg-cream-top pt-10 pb-8 sm:pt-14 sm:pb-10 lg:pt-16 lg:pb-6 overflow-hidden">
+
+      <!-- Curva orgánica decorativa esquina superior izquierda -->
+      <svg
+        class="pointer-events-none select-none absolute -top-2 -left-2 w-28 h-28 sm:w-44 sm:h-44 lg:w-56 lg:h-56 text-navy z-0"
+        viewBox="0 0 220 220"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M0,0 L210,0 C110,45 45,115 0,210 Z" />
+      </svg>
+
+      <!-- Gran curva orgánica azul marino en la parte derecha detrás del libro -->
+      <svg
+        class="pointer-events-none select-none absolute bottom-0 right-0 w-[85%] sm:w-[68%] lg:w-[50%] h-[230px] sm:h-[310px] lg:h-[390px] text-navy z-0"
+        viewBox="0 0 700 420"
+        preserveAspectRatio="none"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M0,420 C65,185 335,55 700,45 L700,420 Z" />
+      </svg>
+
+      <!-- Sutil sombra ambiental en la base del escenario del hero (efecto superficie editorial) -->
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#E6DDD0]/80 to-transparent z-0"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Contenido del Hero en cuadrícula de 2 columnas en PC y apilado en celular -->
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+
+          <!-- COLUMNA IZQUIERDA: Autor, Título, Subtítulo y Botones -->
+          <div class="lg:col-span-7 flex flex-col items-center lg:items-center text-center pt-4 sm:pt-6 lg:pt-0">
+
+            <!-- Eyebrow con líneas horizontales laterales -->
+            <div class="flex items-center justify-center gap-3 sm:gap-4 mb-4 sm:mb-5 w-full max-w-md">
+              <span class="h-[1px] flex-1 bg-navy/50"></span>
+              <span class="text-xs sm:text-sm font-medium tracking-[0.28em] uppercase text-navy whitespace-nowrap">
+                MARVIN BORJA
+              </span>
+              <span class="h-[1px] flex-1 bg-navy/50"></span>
+            </div>
+
+            <!-- Título Principal en Serif de alto contraste -->
+            <h1 class="font-serif font-bold text-navy text-4xl sm:text-5xl md:text-[3.4rem] lg:text-[3.75rem] leading-[1.08] tracking-tight max-w-xl">
+              ¿Pesa menos un lápiz que una pala?
+            </h1>
+
+            <!-- Subtítulo en cursiva serif -->
+            <p class="font-serif italic text-navy/90 text-lg sm:text-xl md:text-[1.35rem] leading-relaxed mt-4 sm:mt-5 max-w-lg">
+              Una reflexión sobre el trabajo, la educación y las oportunidades de salir adelante.
+            </p>
+
+            <!-- Botones tipo píldora: lado a lado en tablet/PC y responsivos en móvil -->
+            <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto">
+
+              <!-- Botón 1: Primario relleno azul marino ("Leer el libro →") -->
+              <button
+                type="button"
+                onclick="openPdfModal()"
+                class="group inline-flex items-center justify-center gap-2.5 bg-navy hover:bg-navy-light active:scale-[0.99] text-cream-bottom font-medium text-sm sm:text-base px-7 py-3.5 rounded-full shadow-sm transition-colors duration-200 cursor-pointer"
+              >
+                <!-- Icono libro abierto -->
+                <svg class="w-5 h-5 text-cream-bottom/95 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+                <span>Leer el libro</span>
+                <span aria-hidden="true">→</span>
+              </button>
+
+              <!-- Botón 2: Secundario con borde oscuro ("Descargar") -->
+              <a
+                href="pesa-menos-un-lapiz-que-una-pala.pdf"
+                download="pesa-menos-un-lapiz-que-una-pala.pdf"
+                class="inline-flex items-center justify-center gap-2.5 bg-cream-top/80 hover:bg-navy hover:text-cream-bottom active:scale-[0.99] text-navy border border-navy font-medium text-sm sm:text-base px-7 py-3.5 rounded-full transition-colors duration-200 cursor-pointer"
+              >
+                <!-- Icono descarga -->
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>Descargar</span>
+              </a>
+
+            </div>
+          </div>
+
+          <!-- COLUMNA DERECHA: Portada 3D del libro completamente estática, sin animaciones ni hover -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end items-end relative pt-2 lg:pt-0">
+            <img
+              src="libro.png"
+              alt="Portada del libro ¿Pesa menos un lápiz que una pala? de Marvin Borja"
+              onerror="handleBookFallback(this)"
+              class="w-[82%] sm:w-[65%] lg:w-full max-w-[420px] h-auto object-contain select-none"
+            />
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECCIÓN INFERIOR (#FAF6F0: 3 Pilares + Sobre el Autor y Cita)
+         =================================================================== -->
+    <section class="relative bg-cream-bottom pt-10 pb-14 sm:pt-12 sm:pb-16 lg:py-12 flex-1 flex flex-col justify-center overflow-hidden">
+
+      <!-- Curva orgánica decorativa inferior derecha -->
+      <svg
+        class="pointer-events-none select-none absolute -bottom-2 -right-2 w-32 h-24 sm:w-52 sm:h-36 lg:w-64 lg:h-40 text-navy z-0"
+        viewBox="0 0 260 160"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M260,0 C175,45 95,105 0,160 L260,160 Z" />
+      </svg>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 w-full">
+
+        <!-- BLOQUE DE 3 PILARES CON SEPARADORES VERTICALES EN ESCRITORIO -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7 md:gap-0 pb-10 sm:pb-12 border-b border-navy/10 md:border-b-0">
+
+          <!-- Pilar 1 -->
+          <div class="flex items-start gap-4 md:pr-6 lg:pr-8">
+            <div class="shrink-0 mt-0.5 text-navy">
+              <!-- Icono libro abierto lineal -->
+              <svg class="w-10 h-10 sm:w-11 sm:h-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z" />
+                <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-sans font-bold text-navy text-base sm:text-[1.05rem] leading-snug">
+                Una obra con propósito
+              </h2>
+              <p class="text-navy/85 text-sm leading-relaxed mt-1">
+                Que invita a reflexionar sobre la educación y el trabajo.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pilar 2 -->
+          <div class="flex items-start gap-4 md:px-6 lg:px-8 md:border-l md:border-navy/20">
+            <div class="shrink-0 mt-0.5 text-navy">
+              <!-- Icono bombilla encendida lineal -->
+              <svg class="w-10 h-10 sm:w-11 sm:h-11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18h6" />
+                <path d="M10 22h4" />
+                <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+                <line x1="12" y1="1" x2="12" y2="2" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="19.78" y1="4.22" x2="18.36" y2="5.64" />
+                <line x1="1" y1="9" x2="3" y2="9" />
+                <line x1="21" y1="9" x2="23" y2="9" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-sans font-bold text-navy text-base sm:text-[1.05rem] leading-snug">
+                Ideas que inspiran
+              </h2>
+              <p class="text-navy/85 text-sm leading-relaxed mt-1">
+                Cuestiona, piensa y descubre nuevas perspectivas.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pilar 3 -->
+          <div class="flex items-start gap-4 md:pl-6 lg:pl-8 md:border-l md:border-navy/20">
+            <div class="shrink-0 mt-0.5 text-navy">
+              <!-- Icono grupo de personas sólido/lineal -->
+              <svg class="w-10 h-10 sm:w-11 sm:h-11" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="7.5" r="3.2" />
+                <path d="M12 12.2c-3.1 0-5.6 1.8-5.6 4.1v1.2h11.2v-1.2c0-2.3-2.5-4.1-5.6-4.1z" />
+                <circle cx="5.5" cy="9.2" r="2.3" opacity="0.85" />
+                <path d="M5.5 12.8c-2.1 0-3.8 1.2-3.8 2.8v.9h3.4c.2-1.4 1.1-2.6 2.4-3.3-.6-.3-1.3-.4-2-.4z" opacity="0.85" />
+                <circle cx="18.5" cy="9.2" r="2.3" opacity="0.85" />
+                <path d="M18.5 12.8c-.7 0-1.4.1-2 .4 1.3.7 2.2 1.9 2.4 3.3h3.4v-.9c0-1.6-1.7-2.8-3.8-2.8z" opacity="0.85" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-sans font-bold text-navy text-base sm:text-[1.05rem] leading-snug">
+                Para todos
+              </h2>
+              <p class="text-navy/85 text-sm leading-relaxed mt-1">
+                Porque todos tenemos derecho a una oportunidad.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- BLOQUE INFERIOR: SOBRE EL AUTOR (Izquierda) Y CITA DESTACADA (Derecha) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-6 sm:pt-4">
+
+          <!-- Columna Izquierda: Foto + Línea vertical + Biografía -->
+          <div class="lg:col-span-7 flex flex-col sm:flex-row items-center sm:items-stretch gap-5 sm:gap-6 text-center sm:text-left">
+
+            <!-- Foto del autor -->
+            <div class="shrink-0">
+              <img
+                src="IMG_4769.jpg"
+                alt="Retrato de Marvin Borja, autor del libro"
+                onerror="handleAuthorFallback(this)"
+                style="border-radius: 16px; object-fit: cover; object-position: center top;"
+                class="w-32 h-36 sm:w-36 sm:h-40 shadow-sm bg-cream-card"
+              />
+            </div>
+
+            <!-- Línea vertical sutil en tablet/PC y horizontal en móvil -->
+            <div class="hidden sm:block w-[1px] bg-navy/25 self-stretch my-1" aria-hidden="true"></div>
+            <div class="sm:hidden w-16 h-[1px] bg-navy/25" aria-hidden="true"></div>
+
+            <!-- Información biográfica -->
+            <div class="flex flex-col justify-center max-w-md">
+              <span class="text-[11px] sm:text-xs font-semibold tracking-[0.26em] uppercase text-navy/80">
+                SOBRE EL AUTOR
+              </span>
+              <h3 class="font-serif font-bold text-navy text-2xl sm:text-[1.75rem] leading-tight mt-1">
+                Marvin Borja
+              </h3>
+              <p class="text-navy/85 text-sm sm:text-[0.94rem] leading-relaxed mt-2">
+                Un joven salvadoreño interesado en la tecnología, la educación y las realidades sociales. A través de sus experiencias, presenta en esta obra una reflexión sobre el esfuerzo y las oportunidades.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Columna Derecha: Cita destacada en serif cursiva -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center text-center px-2 sm:px-6 lg:px-4">
+            <blockquote class="font-serif italic text-navy text-lg sm:text-xl leading-relaxed max-w-sm">
+              “Porque no se trata de elegir entre un lápiz o una pala, sino de entender el valor de ambos.”
+            </blockquote>
+            <span class="mt-4 w-20 h-[1.5px] bg-navy/40 rounded-full" aria-hidden="true"></span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       MODAL INTERACTIVO: VISOR PDF EDITORIAL ("Leer el libro")
+       ===================================================================== -->
+  <div
+    id="pdfModal"
+    class="fixed inset-0 z-50 hidden flex-col bg-[#0B1726]/95 backdrop-blur-md text-cream-bottom"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pdfModalTitle"
+  >
+    <!-- Barra superior editorial minimalista -->
+    <header class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-8 py-3.5 bg-[#08121E]/95 border-b border-cream-top/15 shrink-0">
+      <!-- Título del libro -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="hidden sm:flex w-9 h-9 rounded-full bg-cream-top/10 items-center justify-center text-cream-top shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <p class="text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] uppercase text-cream-top/65">
+            MARVIN BORJA • EDICIÓN DIGITAL
+          </p>
+          <h3 id="pdfModalTitle" class="font-serif font-bold text-cream-top text-sm sm:text-lg truncate">
+            ¿Pesa menos un lápiz que una pala?
+          </h3>
+        </div>
+      </div>
+
+      <!-- Controles de navegación, zoom, pantalla completa y descarga -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 ml-auto">
+        <!-- Paginación Anterior / Indicador / Siguiente -->
+        <div class="flex items-center bg-cream-top/10 rounded-full px-1.5 py-1 border border-cream-top/10">
+          <button
+            type="button"
+            id="prevPageBtn"
+            onclick="prevPdfPage()"
+            class="p-1.5 rounded-full text-cream-top hover:bg-cream-top/15 disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+            title="Página anterior (Flecha izquierda)"
+            aria-label="Página anterior"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <span id="pageIndicator" class="px-2.5 text-xs sm:text-sm font-medium text-cream-top whitespace-nowrap select-none">
+            Página — de —
+          </span>
+
+          <button
+            type="button"
+            id="nextPageBtn"
+            onclick="nextPdfPage()"
+            class="p-1.5 rounded-full text-cream-top hover:bg-cream-top/15 disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+            title="Página siguiente (Flecha derecha)"
+            aria-label="Página siguiente"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Controles de Zoom -->
+        <div class="hidden md:flex items-center bg-cream-top/10 rounded-full px-1.5 py-1 border border-cream-top/10">
+          <button
+            type="button"
+            onclick="changePdfZoom(-0.15)"
+            class="p-1.5 rounded-full text-cream-top hover:bg-cream-top/15 transition-colors cursor-pointer"
+            title="Alejar"
+            aria-label="Alejar"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onclick="resetPdfZoom()"
+            id="zoomLabel"
+            class="px-2 text-xs font-medium text-cream-top/90 hover:text-cream-top cursor-pointer"
+            title="Ajustar al ancho"
+          >
+            Ajustar
+          </button>
+
+          <button
+            type="button"
+            onclick="changePdfZoom(0.15)"
+            class="p-1.5 rounded-full text-cream-top hover:bg-cream-top/15 transition-colors cursor-pointer"
+            title="Acercar"
+            aria-label="Acercar"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Botón Pantalla Completa -->
+        <button
+          type="button"
+          onclick="togglePdfFullscreen()"
+          class="hidden sm:inline-flex p-2.5 rounded-full bg-cream-top/10 hover:bg-cream-top/20 text-cream-top border border-cream-top/10 transition-colors cursor-pointer"
+          title="Pantalla completa"
+          aria-label="Pantalla completa"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </svg>
+        </button>
+
+        <!-- Botón Descargar PDF -->
+        <a
+          href="pesa-menos-un-lapiz-que-una-pala.pdf"
+          download="pesa-menos-un-lapiz-que-una-pala.pdf"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-cream-top hover:bg-white text-navy font-medium text-xs sm:text-sm transition-colors cursor-pointer"
+          title="Descargar PDF"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span class="hidden sm:inline">Descargar</span>
+        </a>
+
+        <!-- Botón Cerrar Visor -->
+        <button
+          type="button"
+          onclick="closePdfModal()"
+          class="p-2.5 rounded-full bg-cream-top/10 hover:bg-accent-red text-cream-top transition-colors cursor-pointer"
+          title="Cerrar lector (Esc)"
+          aria-label="Cerrar lector"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Área central de lectura sobre lienzo cálido-oscuro -->
+    <div
+      id="pdfStage"
+      class="flex-1 overflow-auto flex flex-col items-center justify-start px-3 sm:px-8 py-6 sm:py-8 relative"
+    >
+      <!-- Estado de carga elegante -->
+      <div id="pdfLoader" class="my-auto flex flex-col items-center justify-center text-center gap-3 py-12">
+        <div class="w-10 h-10 rounded-full border-2 border-cream-top/25 border-t-cream-top animate-spin"></div>
+        <p class="font-serif italic text-cream-top/90 text-base sm:text-lg">
+          Preparando las páginas del libro...
+        </p>
+      </div>
+
+      <!-- Mensaje elegante si se abre localmente sin servidor web (file://) o si falla la carga -->
+      <div
+        id="pdfFallbackNotice"
+        class="hidden my-auto max-w-lg w-full bg-cream-bottom text-navy rounded-2xl p-6 sm:p-8 shadow-2xl border border-navy/15 text-center space-y-4"
+      >
+        <div class="w-12 h-12 mx-auto rounded-full bg-navy/10 text-navy flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
+        </div>
+        <h4 class="font-serif font-bold text-xl text-navy">
+          Lectura directa del documento
+        </h4>
+        <p class="text-sm text-navy/85 leading-relaxed">
+          Estás abriendo esta página directamente desde tu carpeta local (protocolo <code class="px-1.5 py-0.5 rounded bg-cream-card text-xs">file://</code>), donde los navegadores restringen la vista previa integrada por seguridad. Al subir la web a un servidor funcionará aquí mismo, o puedes abrir o descargar el libro directamente ahora:
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <a
+            href="pesa-menos-un-lapiz-que-una-pala.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-light text-cream-bottom font-medium text-sm px-6 py-3 rounded-full transition-colors"
+          >
+            <span>Abrir PDF en pestaña</span>
+          </a>
+          <a
+            href="pesa-menos-un-lapiz-que-una-pala.pdf"
+            download="pesa-menos-un-lapiz-que-una-pala.pdf"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-navy text-navy hover:bg-navy hover:text-cream-bottom font-medium text-sm px-6 py-3 rounded-full transition-colors"
+          >
+            <span>Descargar PDF</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Contenedor de la hoja del libro renderizada en Canvas de alta resolución -->
+      <div
+        id="pdfSheetWrapper"
+        class="hidden relative bg-white rounded-md shadow-[0_24px_60px_rgba(0,0,0,0.55)] ring-1 ring-white/20 overflow-hidden my-auto"
+      >
+        <!-- Sutil pliegue editorial izquierdo para simular lomo de página -->
+        <div
+          class="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/10 to-transparent z-10"
+          aria-hidden="true"
+        ></div>
+        <canvas id="pdfCanvas" class="block max-w-full h-auto"></canvas>
+      </div>
+    </div>
+
+    <!-- Barra inferior rápida en móvil para cambiar de página cómodamente con el pulgar -->
+    <footer class="sm:hidden flex items-center justify-between px-4 py-2.5 bg-[#08121E]/95 border-t border-cream-top/15 shrink-0">
+      <button
+        type="button"
+        onclick="prevPdfPage()"
+        class="px-4 py-2 rounded-full bg-cream-top/10 text-cream-top text-xs font-medium active:bg-cream-top/20"
+      >
+        ← Anterior
+      </button>
+      <span id="mobilePageIndicator" class="text-xs text-cream-top/80 font-medium">
+        Página — de —
+      </span>
+      <button
+        type="button"
+        onclick="nextPdfPage()"
+        class="px-4 py-2 rounded-full bg-cream-top/10 text-cream-top text-xs font-medium active:bg-cream-top/20"
+      >
+        Siguiente →
+      </button>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       LÓGICA JAVASCRIPT: VISOR PDF EDITORIAL CON PDF.JS Y FALLBACKS SEGUROS
+       ===================================================================== -->
+  <script>
+    const PDF_FILE_URL = "pesa-menos-un-lapiz-que-una-pala.pdf";
+
+    let pdfDoc = null;
+    let currentPage = 1;
+    let totalPages = 0;
+    let customZoomFactor = 1.0;
+    let isRendering = false;
+    let pendingPage = null;
+    let touchStartX = 0;
+
+    // Configurar worker de PDF.js
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    // Abrir el visor PDF editorial
+    async function openPdfModal() {
+      const modal = document.getElementById("pdfModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+
+      if (!pdfDoc) {
+        await loadPdfDocument();
+      } else {
+        renderPdfPage(currentPage);
+      }
+    }
+
+    // Cerrar el visor PDF editorial
+    function closePdfModal() {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      const modal = document.getElementById("pdfModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    // Cargar documento PDF con PDF.js
+    async function loadPdfDocument() {
+      const loader = document.getElementById("pdfLoader");
+      const fallback = document.getElementById("pdfFallbackNotice");
+      const sheet = document.getElementById("pdfSheetWrapper");
+
+      loader.classList.remove("hidden");
+      fallback.classList.add("hidden");
+      sheet.classList.add("hidden");
+
+      try {
+        if (!window.pdfjsLib) {
+          throw new Error("PDF.js no disponible");
+        }
+        const loadingTask = pdfjsLib.getDocument(PDF_FILE_URL);
+        pdfDoc = await loadingTask.promise;
+        totalPages = pdfDoc.numPages;
+        currentPage = 1;
+
+        loader.classList.add("hidden");
+        sheet.classList.remove("hidden");
+        updatePaginationUI();
+        await renderPdfPage(currentPage);
+      } catch (error) {
+        console.warn("No se pudo renderizar el PDF en canvas (posible protocolo file://):", error);
+        loader.classList.add("hidden");
+        sheet.classList.add("hidden");
+        fallback.classList.remove("hidden");
+      }
+    }
+
+    // Renderizar una página específica en alta resolución (HiDPI / Retina)
+    async function renderPdfPage(pageNumber) {
+      if (!pdfDoc) return;
+      if (isRendering) {
+        pendingPage = pageNumber;
+        return;
+      }
+
+      isRendering = true;
+      try {
+        const page = await pdfDoc.getPage(pageNumber);
+        const stage = document.getElementById("pdfStage");
+        const canvas = document.getElementById("pdfCanvas");
+        const ctx = canvas.getContext("2d");
+
+        // Calcular escala base ajustada al contenedor disponible
+        const unscaledViewport = page.getViewport({ scale: 1 });
+        const horizontalPadding = window.innerWidth < 640 ? 24 : 80;
+        const maxAvailableWidth = Math.min(stage.clientWidth - horizontalPadding, 860);
+        const baseScale = Math.max(maxAvailableWidth / unscaledViewport.width, 0.5);
+        const effectiveScale = baseScale * customZoomFactor;
+
+        const viewport = page.getViewport({ scale: effectiveScale });
+        const outputScale = window.devicePixelRatio || 1;
+
+        canvas.width = Math.floor(viewport.width * outputScale);
+        canvas.height = Math.floor(viewport.height * outputScale);
+        canvas.style.width = `${Math.floor(viewport.width)}px`;
+        canvas.style.height = `${Math.floor(viewport.height)}px`;
+
+        const transform = outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : null;
+
+        await page.render({
+          canvasContext: ctx,
+          transform: transform,
+          viewport: viewport,
+        }).promise;
+
+        // Volver suavemente al inicio superior de la página al cambiar de hoja
+        stage.scrollTop = 0;
+      } catch (err) {
+        console.error("Error al renderizar página:", err);
+      } finally {
+        isRendering = false;
+        updatePaginationUI();
+        if (pendingPage !== null) {
+          const next = pendingPage;
+          pendingPage = null;
+          renderPdfPage(next);
+        }
+      }
+    }
+
+    function updatePaginationUI() {
+      const label = totalPages > 0 ? `Página ${currentPage} de ${totalPages}` : "Página — de —";
+      document.getElementById("pageIndicator").textContent = label;
+      document.getElementById("mobilePageIndicator").textContent = label;
+      document.getElementById("prevPageBtn").disabled = currentPage <= 1;
+      document.getElementById("nextPageBtn").disabled = currentPage >= totalPages;
+
+      const zoomLabel = document.getElementById("zoomLabel");
+      if (zoomLabel) {
+        zoomLabel.textContent = customZoomFactor === 1 ? "Ajustar" : `${Math.round(customZoomFactor * 100)}%`;
+      }
+    }
+
+    function prevPdfPage() {
+      if (!pdfDoc || currentPage <= 1) return;
+      currentPage--;
+      renderPdfPage(currentPage);
+    }
+
+    function nextPdfPage() {
+      if (!pdfDoc || currentPage >= totalPages) return;
+      currentPage++;
+      renderPdfPage(currentPage);
+    }
+
+    function changePdfZoom(delta) {
+      if (!pdfDoc) return;
+      customZoomFactor = Math.min(Math.max(customZoomFactor + delta, 0.65), 2.2);
+      renderPdfPage(currentPage);
+    }
+
+    function resetPdfZoom() {
+      if (!pdfDoc) return;
+      customZoomFactor = 1.0;
+      renderPdfPage(currentPage);
+    }
+
+    function togglePdfFullscreen() {
+      const modal = document.getElementById("pdfModal");
+      if (!document.fullscreenElement) {
+        modal.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // Fallbacks elegantes únicamente si las imágenes locales aún no están en la carpeta al previsualizar
+    function handleBookFallback(img) {
+      img.onerror = null;
+      img.src = "https://placehold.co/420x560/EFE7DC/0F223A?text=%C2%BFPesa+menos+un+l%C3%A1piz+que+una+pala%3F%0AMarvin+Borja";
+    }
+
+    function handleAuthorFallback(img) {
+      img.onerror = null;
+      img.src = "https://placehold.co/300x340/EFE7DC/0F223A?text=Marvin+Borja";
+    }
+
+    // Navegación con teclado (Escape, Flecha Izquierda y Flecha Derecha)
+    document.addEventListener("keydown", (e) => {
+      const modal = document.getElementById("pdfModal");
+      if (modal.classList.contains("hidden")) return;
+
+      if (e.key === "Escape") {
+        closePdfModal();
+      } else if (e.key === "ArrowLeft") {
+        prevPdfPage();
+      } else if (e.key === "ArrowRight") {
+        nextPdfPage();
+      }
+    });
+
+    // Soporte de deslizamiento táctil (swipe) en celular dentro del visor PDF
+    const pdfStage = document.getElementById("pdfStage");
+    pdfStage.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    pdfStage.addEventListener("touchend", (e) => {
+      const deltaX = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(deltaX) > 60 && customZoomFactor <= 1.05) {
+        if (deltaX < 0) nextPdfPage();
+        else prevPdfPage();
+      }
+    }, { passive: true });
+
+    // Reajustar escala automáticamente al redimensionar pantalla
+    window.addEventListener("resize", () => {
+      const modal = document.getElementById("pdfModal");
+      if (!modal.classList.contains("hidden") && pdfDoc) {
+        renderPdfPage(currentPage);
+      }
+    });
+  </script>
+</body>
+</html>
