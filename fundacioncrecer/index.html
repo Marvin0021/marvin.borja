@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master Studio SV | Sitio en mantenimiento</title>
+<meta name="description" content="Estamos mejorando nuestro sitio. Volvemos pronto.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://masterstudiosv.vercel.app/logos/loks.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --ink:#15181D;
+  --muted:#5A6270;
+  --tape:#FFC400;
+  --line:#D3D9E1;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'DM Sans',system-ui,sans-serif;
+  display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;
+  overflow-x:hidden;
+}
+header{max-width:1240px;width:100%;margin:0 auto;padding:clamp(14px,3vh,32px) clamp(20px,5vw,64px) 0}
+header img{height:clamp(32px,6vh,48px);width:auto;display:block}
+
+main{
+  flex:1;display:grid;align-items:center;
+  grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,80px);
+  padding:clamp(8px,2vh,24px) clamp(20px,5vw,64px);min-height:0;
+  max-width:1240px;width:100%;margin:0 auto;
+}
+h1{
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
+  font-size:clamp(2.2rem,min(5.6vw,9vh),4.2rem);line-height:1;letter-spacing:-.03em;
+  max-width:11ch;
+}
+.lead{
+  margin-top:clamp(12px,2vh,22px);color:var(--muted);
+  font-size:clamp(.95rem,1.5vw,1.1rem);line-height:1.6;max-width:44ch;
+}
+.actions{margin-top:clamp(16px,3.5vh,32px);display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-block;padding:14px 26px;border-radius:999px;
+  background:var(--tape);color:var(--ink);text-decoration:none;
+  font-weight:500;font-size:1rem;border:2px solid var(--ink);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.status{
+  margin-top:clamp(14px,3vh,26px);display:flex;align-items:center;gap:10px;
+  font-size:.95rem;color:var(--muted);
+}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--tape);border:2px solid var(--ink);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.6)}}
+
+/* Illustration */
+.art{width:100%;max-width:520px;justify-self:center;display:flex;justify-content:center}
+.art svg{width:100%;height:auto;max-height:calc(100dvh - 230px);display:block}
+
+/* Hazard tape */
+.tape{
+  height:clamp(20px,3.5vh,30px);
+  background:repeating-linear-gradient(-45deg,var(--tape) 0 22px,var(--ink) 22px 44px);
+  background-size:62.2px 62.2px;
+  border-block:2px solid var(--ink);
+  animation:slide 3s linear infinite;
+}
+@keyframes slide{to{background-position:62.2px 0}}
+
+footer{
+  padding:10px clamp(20px,5vw,64px);text-align:center;
+  font-size:.85rem;color:var(--muted);background:var(--white);
+}
+
+@media (max-width:820px){
+  main{grid-template-columns:1fr;text-align:left;align-content:center}
+  .art{order:-1;max-width:380px}
+  .art svg{max-height:34dvh}
+  h1{max-width:14ch}
+}
+@media (prefers-reduced-motion:reduce){
+  .tape,.dot{animation:none}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="../img/FUDA.png" alt="Fundacion Crecer">
+</header>
+
+<main>
+  <section>
+    <h1>Estamos mejorando el sitio</h1>
+    <p class="lead">Estamos haciendo cambios para que todo funcione mejor. Volvemos muy pronto. Si necesitas algo mientras tanto, escríbenos y te respondemos.</p>
+    <div class="actions">
+      <!-- Cambia este enlace por tu correo o WhatsApp, ej: https://wa.me/503XXXXXXXX -->
+      <a class="btn" href="mailto:hola@masterstudiosv.com">Escríbenos</a>
+    </div>
+    <p class="status"><span class="dot" aria-hidden="true"></span>Sitio en mantenimiento</p>
+  </section>
+
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 520 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- crane -->
+      <g stroke="#15181D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M330 20h170M330 20l-24 22h200M400 20v40M400 60v14"/>
+        <path d="M410 20v150" stroke-width="4"/>
+        <path d="M392 74h16v14h-16z" fill="#FFC400"/>
+      </g>
+      <!-- laptop screen -->
+      <rect x="70" y="110" width="380" height="230" rx="16" fill="#fff" stroke="#15181D" stroke-width="4"/>
+      <rect x="88" y="128" width="344" height="194" rx="6" fill="#EDF0F4"/>
+      <rect x="88" y="128" width="344" height="26" rx="6" fill="#D3D9E1"/>
+      <circle cx="104" cy="141" r="4" fill="#15181D"/><circle cx="118" cy="141" r="4" fill="#15181D"/><circle cx="132" cy="141" r="4" fill="#15181D"/>
+      <rect x="106" y="176" width="130" height="60" rx="6" fill="#fff" stroke="#D3D9E1" stroke-width="2"/>
+      <rect x="252" y="176" width="162" height="60" rx="6" fill="#fff" stroke="#D3D9E1" stroke-width="2"/>
+      <rect x="106" y="252" width="308" height="50" rx="6" fill="#fff" stroke="#D3D9E1" stroke-width="2"/>
+      <!-- hazard band -->
+      <defs>
+        <pattern id="hz" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+          <rect width="20" height="40" fill="#FFC400"/><rect x="20" width="20" height="40" fill="#15181D"/>
+        </pattern>
+      </defs>
+      <rect x="60" y="208" width="400" height="34" fill="url(#hz)" stroke="#15181D" stroke-width="3" transform="rotate(-3 260 225)"/>
+      <!-- base -->
+      <path d="M40 340h440l-14 26a12 12 0 0 1-10 6H64a12 12 0 0 1-10-6z" fill="#fff" stroke="#15181D" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="215" y="346" width="90" height="8" rx="4" fill="#D3D9E1"/>
+      <!-- cone -->
+      <path d="M96 372l30-110 30 110z" fill="#FFC400" stroke="#15181D" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M110 330h32l-5-18h-22z" fill="#fff" stroke="#15181D" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="84" y="370" width="84" height="12" rx="3" fill="#15181D"/>
+      <!-- gear -->
+      <g transform="translate(470 120)">
+        <circle r="22" fill="#FFC400" stroke="#15181D" stroke-width="4"/>
+        <circle r="8" fill="#fff" stroke="#15181D" stroke-width="3"/>
+        <g stroke="#15181D" stroke-width="6" stroke-linecap="round"><path d="M0-30v-6M0 30v6M-30 0h-6M30 0h6M21-21l4-4M-21 21l-4 4M21 21l4 4M-21-21l-4-4"/></g>
+      </g>
+    </svg>
+  </div>
+</main>
+
+<div class="tape" aria-hidden="true"></div>
+<footer>&copy; <span id="y">2026</span> Master Studio SV. Volvemos pronto.</footer>
+
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
