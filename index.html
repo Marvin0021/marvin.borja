@@ -1,1 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marvin Borja - Portafolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --oscuro:#030323; --azul:#2E6BFF; --verde:#C2FF5B; --rojo:#FF2E2E; }
+  * { box-sizing:border-box; }
+  html { scroll-snap-type:y proximity; }
+  body { margin:0; font-family:'Montserrat',sans-serif; background:var(--oscuro); color:#fff; overflow-x:hidden; }
+  h1, h2 { margin:0; }
+  section, footer { scroll-snap-align:start; }
 
+  /* Hero */
+  .hero { position:relative; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; overflow:hidden; background:var(--oscuro); }
+  #red { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+  .hero-img { position:relative; z-index:2; height:16rem; }
+  .hero-img img { width:100%; height:100%; object-fit:cover; display:block; }
+  .hero-texto { position:relative; z-index:3; flex:1; display:flex; align-items:center; padding:2rem 2rem 3rem; }
+  .hero-contenido { max-width:28rem; width:100%; margin:0 auto; text-align:center; }
+  .hero h1 { font-size:clamp(2.5rem,6vw,4rem); font-weight:800; letter-spacing:-.02em; margin-bottom:.5rem; }
+  .bio { font-size:14px; line-height:1.7; font-weight:500; margin:0 0 1.25rem; }
+  .frase { font-size:15px; font-weight:700; line-height:1.5; color:var(--verde); margin:0 0 1.75rem; font-style:italic; }
+  .botones { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; }
+  .btn { width:48px; height:48px; display:inline-flex; align-items:center; justify-content:center; background:#fff; color:var(--oscuro); border-radius:50%; text-decoration:none; transition:.3s; }
+  .btn svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .btn:hover { background:var(--verde); transform:translateY(-4px); box-shadow:0 10px 26px #c2ff5b55; }
+  .btn-libro {
+    display:inline-flex; align-items:center; gap:10px; margin-top:1.5rem;
+    background:var(--verde); color:var(--oscuro); font-weight:700; font-size:14px;
+    padding:13px 30px; border-radius:99px; text-decoration:none;
+    transition:transform .3s, box-shadow .3s, background .3s;
+  }
+  .btn-libro:hover, .btn-libro:focus-visible { transform:translateY(-4px); box-shadow:0 10px 26px #c2ff5b55; background:#fff; outline:none; }
+  .franja { position:absolute; bottom:0; left:0; right:0; height:10px; display:flex; z-index:4; }
+  .franja span { flex:1; }
+  .rojo { background:var(--rojo); }
+  .verde { background:var(--verde); }
+  .azul { background:var(--azul); }
+
+  @media (min-width:768px) {
+    .hero { flex-direction:row; }
+    .hero-img { position:absolute; top:0; right:0; bottom:0; width:56%; height:auto; z-index:2; clip-path:polygon(12% 0,100% 0,100% 100%,0 100%); }
+    .hero-texto { width:56%; padding:3rem 5rem; }
+    .hero-contenido { margin:0; text-align:left; }
+    .botones { justify-content:flex-start; }
+    .btn-libro { margin-top:1.5rem; }
+  }
+
+  /* Foto de fondo */
+  .historia { min-height:100vh; min-height:100svh; background:url('img/historia.jpg') center/cover fixed; }
+  @media (hover:none) { .historia { background-attachment:scroll; } }
+
+  /* Footer */
+  .pie {
+    min-height:100vh; min-height:100svh;
+    display:flex; flex-direction:column;
+    background:linear-gradient(180deg,#fff 0%,#f4f6fc 100%);
+    color:var(--oscuro); text-align:center;
+  }
+  .pie-centro {
+    flex:1; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:56px; padding:72px 24px;
+  }
+  .pie-titulo { display:flex; flex-direction:column; align-items:center; gap:16px; }
+  .pie h2 { font-size:clamp(1.75rem,4vw,2.5rem); font-weight:800; letter-spacing:-.01em; }
+  .acento { display:flex; width:96px; height:5px; border-radius:99px; overflow:hidden; }
+  .acento span { flex:1; }
+
+  .logos { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:40px 64px; }
+  .logos a {
+    display:flex; align-items:center; justify-content:center;
+    padding:16px 22px; border-radius:20px;
+    transition:transform .35s, background .35s, box-shadow .35s;
+  }
+  .logos img {
+    height:56px; width:auto; max-width:220px; object-fit:contain;
+    filter:grayscale(100%) contrast(1.05); opacity:.75;
+    transition:filter .35s, opacity .35s;
+  }
+  .logos a:hover, .logos a:focus-visible {
+    transform:translateY(-6px); background:#fff;
+    box-shadow:0 14px 34px rgba(3,3,35,.12); outline:none;
+  }
+  .logos a:hover img, .logos a:focus-visible img { filter:none; opacity:1; }
+
+  .legal {
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;
+    padding:18px 24px; font-size:12px; color:var(--oscuro);
+    border-top:1px solid #e3e8f5; background:#fff;
+  }
+
+  @media (max-width:600px) {
+    .pie-centro { gap:40px; padding:56px 20px; }
+    .logos { gap:20px 28px; }
+    .logos a { padding:12px 14px; }
+    .logos img { height:44px; max-width:160px; }
+    .legal { flex-direction:column; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-snap-type:none; }
+    *, *::before, *::after { transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 1. Hero -->
+  <section id="inicio" class="hero">
+    <canvas id="red" aria-hidden="true"></canvas>
+
+    <div class="hero-img">
+      <img src="img/hero.jpg" alt="Marvin Borja trabajando en robótica">
+    </div>
+
+    <div class="hero-texto">
+      <div class="hero-contenido">
+        <h1>Marvin Borja</h1>
+        <p class="bio">Con una visión orientada al futuro, su trayectoria se desarrolla entre la tecnología, la ingeniería y la innovación. Su interés por aprender y crear impulsa una constante búsqueda de nuevos conocimientos y oportunidades.</p>
+        <p class="frase">"Soñar en grande, avanzar sin miedo y descubrir hasta dónde soy capaz de llegar."</p>
+        <div class="botones">
+          <a href="https://www.linkedin.com/in/marvin-borjah/" target="_blank" rel="noopener" class="btn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-7M11 13a3 3 0 0 1 6 0v4"/></svg>
+          </a>
+          <a href="https://www.instagram.com/marvins__h/" target="_blank" rel="noopener" class="btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+          </a>
+          <a href="mailto:borjahurtadomarvinjosue@gmail.com" class="btn" aria-label="Correo">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          </a>
+          <a href="https://wa.me/50374060934" target="_blank" rel="noopener" class="btn" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.6L3 21z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
+          </a>
+          <a href="https://marvin-borja.vercel.app/masterstudiosv" target="_blank" rel="noopener" class="btn" aria-label="Mi empresa">
+            <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>
+          </a>
+          <a href="https://marvin-borja.vercel.app/fundacioncrecer" target="_blank" rel="noopener" class="btn" aria-label="Mi fundación">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+          </a>
+        </div>
+        <a href="https://marvin-borja.vercel.app/biblioteca/pesa-menos-un-lapiz-que-una-pala" target="_blank" rel="noopener" class="btn-libro">
+           Lee mi libro
+        </a>
+      </div>
+    </div>
+
+    <div class="franja"><span class="rojo"></span><span class="verde"></span><span class="azul"></span></div>
+  </section>
+
+  <!-- 2. Foto de fondo -->
+  <section id="historia" class="historia"></section>
+
+  <!-- 3. Footer -->
+  <footer id="contacto" class="pie">
+    <div class="pie-centro">
+      <div class="pie-titulo">
+        <h2>Construyendo cambios.</h2>
+        <div class="acento"><span class="rojo"></span><span class="verde"></span><span class="azul"></span></div>
+      </div>
+      <div class="logos">
+        <a href="https://www.instagram.com/marvins__h/" target="_blank" rel="noopener" aria-label="Grupo Bosa">
+          <img src="img/BOSA.png" alt="Grupo Bosa">
+        </a>
+        <a href="https://marvin-borja.vercel.app/fundacioncrecer" target="_blank" rel="noopener" aria-label="Fundación Crecer">
+          <img src="img/FUDA.png" alt="Fundación Crecer">
+        </a>
+        <a href="https://marvin-borja.vercel.app/masterstudiosv" target="_blank" rel="noopener" aria-label="Master Studio SV">
+          <img src="img/MSSV.png" alt="Master Studio SV">
+        </a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Marvin Borja. Todos los derechos reservados.</span>
+      <span>Sitio hecho por Master Studio SV</span>
+    </div>
+  </footer>
+
+<script>
+(() => {
+  const canvas = document.getElementById('red');
+  const ctx = canvas.getContext('2d');
+  const hero = document.getElementById('inicio');
+  const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const raton = { x: -999, y: -999 };
+  let puntos = [];
+
+  function medir() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    const n = Math.min(90, (canvas.width / 15) | 0);
+    puntos = Array.from({ length: n }, () => ({
+      x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+      vx: Math.random() - .5, vy: Math.random() - .5
+    }));
+  }
+
+  function linea(a, b, max, color) {
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (d >= max) return;
+    ctx.globalAlpha = 1 - d / max;
+    ctx.strokeStyle = color;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+
+  function pintar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    puntos.forEach((a, i) => {
+      a.x += a.vx * .6; a.y += a.vy * .6;
+      if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+      if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+      ctx.globalAlpha = .8;
+      ctx.fillStyle = '#C2FF5B';
+      ctx.fillRect(a.x, a.y, 2, 2);
+      for (let j = i + 1; j < puntos.length; j++) linea(a, puntos[j], 100, '#2E6BFF');
+      linea(a, raton, 160, '#C2FF5B');
+    });
+    if (!calma) requestAnimationFrame(pintar);
+  }
+
+  hero.addEventListener('pointermove', e => {
+    const r = canvas.getBoundingClientRect();
+    raton.x = e.clientX - r.left;
+    raton.y = e.clientY - r.top;
+  });
+  hero.addEventListener('pointerleave', () => { raton.x = raton.y = -999; });
+  addEventListener('resize', () => { medir(); if (calma) pintar(); });
+
+  medir();
+  pintar();
+})();
+</script>
+</body>
+</html>
