@@ -50,14 +50,14 @@
   }
 
   /* Foto de fondo */
-  .historia { min-height:100vh; min-height:100svh; background:url('img/historia.JPG') center/cover fixed; }
+  .historia { min-height:100vh; min-height:100svh; background:url('img/historia.jpg') center/cover fixed; }
   @media (hover:none) { .historia { background-attachment:scroll; } }
 
   /* Footer */
   .pie {
     min-height:100vh; min-height:100svh;
     display:flex; flex-direction:column;
-    background:linear-gradient(180deg,#fff 0%,#f4f6fc 100%);
+    background:linear-gradient(180deg,#fff 0%,#f4f6fc 80%,#fff 100%);
     color:var(--oscuro); text-align:center;
   }
   .pie-centro {
@@ -90,7 +90,21 @@
   .legal {
     display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;
     padding:18px 24px; font-size:12px; color:var(--oscuro);
-    border-top:1px solid #e3e8f5; background:#fff;
+    background:transparent;
+  }
+
+  /* Mosaico (sección propia debajo del footer) */
+  .mosaico {
+    background:#fff;
+    line-height:0;
+  }
+  .mosaico svg {
+    display:block;
+    width:100%;
+    height:176px;
+  }
+  @media (max-width:600px) {
+    .mosaico svg { height:132px; }
   }
 
   @media (max-width:600px) {
@@ -177,6 +191,77 @@
       <span>Sitio hecho por Master Studio SV</span>
     </div>
   </footer>
+
+  <!-- 4. Mosaico (sección propia, debajo del footer) -->
+  <section class="mosaico" aria-label="Patrón geométrico decorativo">
+    <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Patrón geométrico modular en tonos azul pálido sobre fondo blanco">
+      <defs>
+        <pattern id="mosaico-azul-palido" width="440" height="176" patternUnits="userSpaceOnUse">
+          <rect width="440" height="176" fill="#FFFFFF" />
+
+          <!-- FILA 1 -->
+          <path d="M0 0 H44 A44 44 0 0 1 0 44 Z" fill="#C5D9F1" />
+          <path d="M44 44 A22 22 0 0 1 88 44 H44 Z" fill="#DCE8F8" />
+          <path d="M88 0 H110 A22 22 0 0 1 132 22 A22 22 0 0 1 110 44 H88 Z" fill="#AEC9EA" />
+          <path d="M132 22 C158 40, 190 4, 220 22 L220 44 C190 26, 158 62, 132 44 Z" fill="#DCE8F8" />
+          <path fill-rule="evenodd" d="M220 0 H264 V44 H220 Z M237 17 H247 V27 H237 Z" fill="#C5D9F1" />
+          <path fill-rule="evenodd" d="M264 22 C276 6, 296 6, 308 22 C296 38, 276 38, 264 22 Z M286 14 A8 8 0 1 0 286 30 A8 8 0 1 0 286 14 Z" fill="#8FB4E0" />
+          <circle cx="286" cy="22" r="3.2" fill="#AEC9EA" />
+          <g fill="#C5D9F1">
+            <rect x="310" y="5" width="10" height="34" rx="1" />
+            <rect x="324" y="5" width="10" height="34" rx="1" fill="#DCE8F8" />
+            <path d="M338 5 H348 V39 H338 V5 Z" fill="#AEC9EA" />
+          </g>
+          <path d="M352 0 H396 V44 H385 V11 H352 Z" fill="#DCE8F8" />
+          <rect x="360" y="20" width="18" height="6" rx="1" fill="#C5D9F1" />
+          <path d="M396 0 H440 A22 22 0 0 1 418 22 A22 22 0 0 1 396 0 Z" fill="#C5D9F1" />
+
+          <!-- FILA 2 -->
+          <path d="M0 44 H22 A22 22 0 0 1 44 66 A22 22 0 0 1 22 88 H0 Z" fill="#DCE8F8" />
+          <path fill-rule="evenodd" d="M44 44 H88 V88 H44 Z M61 61 H71 V71 H61 Z" fill="#AEC9EA" />
+          <path d="M88 88 A44 44 0 0 1 132 44 V88 Z" fill="#C5D9F1" />
+          <g fill="#8FB4E0">
+            <path d="M134 86 V52 L144 62 L154 72 L164 62 L174 52 V86 H166 V64 L154 76 L142 64 V86 Z" />
+            <rect x="149" y="45" width="10" height="4" rx="1" fill="#AEC9EA" />
+          </g>
+          <circle cx="198" cy="66" r="21" fill="#DCE8F8" />
+          <path d="M220 44 A44 44 0 0 1 264 88 H220 Z" fill="#C5D9F1" />
+          <path d="M264 44 H275 V77 H308 V88 H264 Z" fill="#AEC9EA" />
+          <rect x="282" y="54" width="16" height="5" rx="1" fill="#DCE8F8" />
+          <path d="M308 66 C334 48, 366 84, 396 66 L396 88 C366 106, 334 70, 308 88 Z" fill="#C5D9F1" />
+          <path fill-rule="evenodd" d="M396 44 H440 V88 H396 Z M413 61 H423 V71 H413 Z" fill="#DCE8F8" />
+
+          <!-- FILA 3 -->
+          <path d="M0 88 H44 V132 A44 44 0 0 1 0 88 Z" fill="#AEC9EA" />
+          <path d="M44 132 A22 22 0 0 1 66 110 A22 22 0 0 1 88 132 Z" fill="#C5D9F1" />
+          <path fill-rule="evenodd" d="M88 88 H132 V132 H88 Z M105 105 H115 V115 H105 Z" fill="#DCE8F8" />
+          <path d="M132 132 C132 108, 152 88, 176 88 C176 112, 156 132, 132 132 Z" fill="#AEC9EA" />
+          <path d="M176 88 H220 A22 22 0 0 1 198 110 A22 22 0 0 1 176 88 Z" fill="#C5D9F1" />
+          <path fill-rule="evenodd" d="M220 110 C232 94, 252 94, 264 110 C252 126, 232 126, 220 110 Z M242 102 A8 8 0 1 0 242 118 A8 8 0 1 0 242 102 Z" fill="#C5D9F1" />
+          <path d="M266 130 V96 L286 114 L306 96 V130 H298 V109 L286 120 L274 109 V130 Z" fill="#DCE8F8" />
+          <path fill-rule="evenodd" d="M308 88 H352 V132 H308 Z M325 105 H335 V115 H325 Z" fill="#C5D9F1" />
+          <path d="M354 132 V106 L374 91 L394 106 V132 H381 V116 H367 V132 Z" fill="#8FB4E0" />
+          <path d="M396 132 A44 44 0 0 1 440 88 V132 Z" fill="#AEC9EA" />
+
+          <!-- FILA 4 -->
+          <path fill-rule="evenodd" d="M0 132 H44 V176 H0 Z M17 149 H27 V159 H17 Z" fill="#DCE8F8" />
+          <path d="M44 154 C70 172, 102 136, 132 154 L132 176 C102 158, 70 194, 44 176 Z" fill="#C5D9F1" />
+          <g>
+            <rect x="134" y="137" width="10" height="34" rx="1" fill="#AEC9EA" />
+            <rect x="148" y="137" width="10" height="34" rx="1" fill="#C5D9F1" />
+            <rect x="162" y="137" width="10" height="34" rx="1" fill="#DCE8F8" />
+          </g>
+          <path fill-rule="evenodd" d="M176 132 H220 V176 H176 Z M193 149 H203 V159 H193 Z" fill="#AEC9EA" />
+          <path d="M220 132 H242 A22 22 0 0 1 264 154 A22 22 0 0 1 242 176 H220 Z" fill="#DCE8F8" />
+          <path d="M264 132 H308 A44 44 0 0 1 264 176 Z" fill="#C5D9F1" />
+          <path d="M308 132 H352 V144 H336 V176 H324 V144 H308 Z" fill="#DCE8F8" />
+          <path d="M352 132 H363 V165 H396 V176 H352 Z" fill="#AEC9EA" />
+          <path d="M396 176 A22 22 0 0 1 418 154 A22 22 0 0 1 440 176 Z" fill="#C5D9F1" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#mosaico-azul-palido)" />
+    </svg>
+  </section>
 
 <script>
 (() => {
